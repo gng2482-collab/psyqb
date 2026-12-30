@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PsyQB"><link rel="icon" href="data:,"><title>PsyQB</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#fbf8f2;color:#3b352c}#m{text-align:center;padding:24px;line-height:1.8}</style></head>
+<body><div id="m">読み込み中…</div><script>(async()=>{const m=document.getElementById('m'),S='psyqb-public:key';let k=location.hash.slice(1);
+try{if(k)localStorage.setItem(S,k);else k=localStorage.getItem(S)||''}catch(e){}
+if(!k){m.textContent='もらったリンクから開いてください。';return}
+if(!window.DecompressionStream||!window.crypto||!crypto.subtle){m.textContent='ブラウザが古いため開けません。iPhone は iOS 16.4 以降で使えます。';return}
+let b;try{const r=await fetch('app.bin?v=4698215a');if(!r.ok)throw 0;const n=6513608,R=r.body.getReader(),a=new Uint8Array(n);let g=0;for(;;){const x=await R.read();if(x.done)break;a.set(x.value,g);g+=x.value.length;m.textContent='読み込み中… '+Math.floor(g/n*100)+'%'}if(g!==n)throw 0;b=a}
+catch(e){m.textContent='読み込めませんでした。電波のよい所で開き直してください。';return}
+let t;try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),q=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},q,b.subarray(12));
+t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+catch(e){try{localStorage.removeItem(S)}catch(_){}m.textContent='リンクが途中で切れているようです。もらったリンクをもう一度開いてください。';return}
+document.open();document.write(t);document.close()})()</script></body></html>
